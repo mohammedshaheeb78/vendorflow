@@ -29,3 +29,6 @@ Each phone has a separate IndexedDB database. There is NO automatic synchronizat
 ## Prototype scope
 Includes vendors, opening balances, invoices, payment entries, optional invoice allocations, ledger, outstanding report, ageing, CSV export, JSON backup/restore and offline app-shell caching.
 Not included: automatic cloud sync, merge, credit/debit notes, reversals, audit trail, transaction editing/deletion, multi-user permissions, or formal accounting controls. Test and reconcile with sample data before using real books.
+
+## Edit and delete records
+The updated version includes Edit and Delete buttons beside vendors, invoices and payments. Deletions ask for confirmation. A vendor with linked invoices/payments cannot be deleted. An invoice with allocated payments cannot be deleted, and its total cannot be reduced below the amount already allocated. Editing or deleting a payment recalculates balances when the app refreshes. The IndexedDB database name and store structure are unchanged, so publishing this update over the existing site preserves records stored in the same browser on that phone. Always export a JSON backup before updating.
