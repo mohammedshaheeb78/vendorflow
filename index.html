@@ -3,6 +3,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172746"><meta name="description" content="Offline vendor balance tracker">
 <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icons/icon-192.png"><title>VendorFlow</title>
+
+@media(max-width:650px) {
+  .tablewrap {
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .tablewrap:has(.rowactions) th:last-child,
+  .tablewrap:has(.rowactions) td:last-child {
+    position: sticky;
+    right: 0;
+    background: white;
+    z-index: 2;
+    box-shadow: -5px 0 8px rgba(0,0,0,.08);
+  }
+
+  .tablewrap:has(.rowactions) th:last-child {
+    background: #f8fafd;
+  }
+}
 <style>
 :root{--navy:#172746;--blue:#3478f6;--teal:#13a89e;--purple:#8064d8;--orange:#eaa13d;--bg:#f3f6fb;--ink:#1d2a3a;--muted:#748196;--line:#e6ecf4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.soft{background:#edf3ff;color:#285ebc}.muted{background:#eef2f7;color:#4c5b70}
