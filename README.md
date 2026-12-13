@@ -1,34 +1,18 @@
-# VendorFlow v2.0 — GitHub Pages Android PWA
+# VendorFlow 3.0 starter
+This is the first synchronized foundation, not a complete accounting release.
 
-## Publish
-1. Create a GitHub repository named `vendorflow`.
-2. Upload the contents of this folder to the repository root (do not upload only the ZIP).
-3. Open repository Settings → Pages.
-4. Select **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-5. After publishing, open `https://YOUR-USERNAME.github.io/vendorflow/` in Android Chrome.
-6. While online, open Chrome menu → **Install app** or **Add to Home screen**.
+## Setup
+1. Create a Supabase project.
+2. Run `supabase/schema.sql` in its SQL Editor.
+3. Enable Anonymous Sign-Ins in Supabase Authentication.
+4. Deploy `supabase/functions/unlock` as an Edge Function named `unlock`.
+5. Set the Edge Function secret `VENDORFLOW_SHARED_CODE` to a strong shared code. Supabase supplies the standard URL, anon key and service-role key to deployed functions.
+6. Upload the contents of this folder to the root of a GitHub Pages repository.
+7. On each phone, open the Pages URL and enter the project URL, public anon key and same shared code.
 
-## Use
-- Add vendors and opening balances.
-- Add purchase invoices with invoice and due dates.
-- Record full/partial payments and optionally allocate them to invoices.
-- View vendor ledger and outstanding/ageing reports.
-- Use Backup → Download JSON Backup regularly.
-- On another phone, transfer the JSON file and use Restore. Restore replaces that phone's records.
+The service-role key and shared code must never be placed in the website JavaScript. The Edge Function checks the code and grants an authorization claim; database RLS policies protect the tables.
 
-## Multiple devices
-Each phone has a separate IndexedDB database. There is NO automatic synchronization or merge. Do not edit independently on multiple phones and expect records to combine. Use one designated device for data entry, or carefully coordinate full backup/restore transfers.
+## Current scope and limitations
+Vendor, invoice and payment add/edit/delete; shared cloud tables; realtime refresh; mobile responsive layout. The shared code authorizes anyone who knows it, so share only with trusted people and rotate if exposed.
 
-## Data safety
-- GitHub Pages hosts only the application code; records are not uploaded to GitHub.
-- Browser data clearing, device reset, app/browser removal, or storage eviction may erase local records.
-- Keep at least two backups in separate safe locations.
-- No login/PIN is included as requested. Anyone with access to the unlocked phone/browser profile can open the app.
-- Do not put confidential financial records on a shared/unsecured device.
-
-## Prototype scope
-Includes vendors, opening balances, invoices, payment entries, optional invoice allocations, ledger, outstanding report, ageing, CSV export, JSON backup/restore and offline app-shell caching.
-Not included: automatic cloud sync, merge, credit/debit notes, reversals, audit trail, transaction editing/deletion, multi-user permissions, or formal accounting controls. Test and reconcile with sample data before using real books.
-
-## Edit and delete records
-The updated version includes Edit and Delete buttons beside vendors, invoices and payments. Deletions ask for confirmation. A vendor with linked invoices/payments cannot be deleted. An invoice with allocated payments cannot be deleted, and its total cannot be reduced below the amount already allocated. Editing or deleting a payment recalculates balances when the app refreshes. The IndexedDB database name and store structure are unchanged, so publishing this update over the existing site preserves records stored in the same browser on that phone. Always export a JSON backup before updating.
+Not yet implemented: invoice payment allocations, detailed running ledger rows, offline edit queue, import/migration from old VendorFlow, audit log and accounting controls. Existing local records are NOT automatically migrated. Export a JSON backup from the old app and keep it safe. This starter is not audited accounting software; test with sample data first.

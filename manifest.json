@@ -1,25 +1,21 @@
 {
-  "name": "VendorFlow - Vendor Balance Management",
+  "name": "VendorFlow 3.0",
   "short_name": "VendorFlow",
-  "description": "Offline vendor balance and payment tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f3f6fb",
-  "theme_color": "#172746",
+  "theme_color": "#123b67",
+  "background_color": "#f2f5f9",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
